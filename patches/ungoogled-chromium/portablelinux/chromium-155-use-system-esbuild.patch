@@ -1,3 +1,5 @@
+diff --git a/third_party/devtools-frontend/src/front_end/core/host/DispatchHttpRequestClient.ts b/third_party/devtools-frontend/src/front_end/core/host/DispatchHttpRequestClient.ts
+index 76d3ee11f4..55683bcfc3 100644
 --- a/third_party/devtools-frontend/src/front_end/core/host/DispatchHttpRequestClient.ts
 +++ b/third_party/devtools-frontend/src/front_end/core/host/DispatchHttpRequestClient.ts
 @@ -14,7 +14,7 @@ export enum ErrorType {
@@ -9,9 +11,11 @@
      super(undefined, options);
    }
  }
+diff --git a/third_party/devtools-frontend/src/scripts/build/esbuild.js b/third_party/devtools-frontend/src/scripts/build/esbuild.js
+index a0b31d6727..b9c15eb452 100644
 --- a/third_party/devtools-frontend/src/scripts/build/esbuild.js
 +++ b/third_party/devtools-frontend/src/scripts/build/esbuild.js
-@@ -19,9 +19,9 @@ process.env.GODEBUG = 'asyncpreemptoff=1
+@@ -20,9 +20,9 @@ process.env.GODEBUG = 'asyncpreemptoff=1';
  // esbuild module uses binary in this path.
  const binaryName = os.type() === 'Windows_NT' ? 'esbuild.exe' : 'esbuild';
  process.env.ESBUILD_BINARY_PATH = path.join(
@@ -24,11 +28,13 @@
      binaryName,
  );
  // This needs to be after the ESBUILD_BINARY_PATH is set
+diff --git a/third_party/devtools-frontend/src/scripts/build/ninja/bundle.gni b/third_party/devtools-frontend/src/scripts/build/ninja/bundle.gni
+index 2aa90ca309..0ed1b4e2aa 100644
 --- a/third_party/devtools-frontend/src/scripts/build/ninja/bundle.gni
 +++ b/third_party/devtools-frontend/src/scripts/build/ninja/bundle.gni
-@@ -35,7 +35,7 @@ template("bundle") {
-       devtools_location_prepend + "scripts/devtools_paths.js",
-     ]
+@@ -58,7 +58,7 @@ template("bundle") {
+       inputs += [ _entrypoints_file ]
+     }
  
 -    _esbuild = devtools_location_prepend + "third_party/esbuild/esbuild"
 +    _esbuild = "/usr/bin/esbuild"
