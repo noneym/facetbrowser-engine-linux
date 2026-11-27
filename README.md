@@ -1,7 +1,7 @@
 # FacetBrowser Engine: Linux packaging
 
 This is a fork of [ungoogled-chromium-portablelinux](https://github.com/ungoogled-software/ungoogled-chromium-portablelinux)
-that builds [FacetBrowser Engine](https://github.com/noneym/facetbrowser-engine) for Linux x86_64
+that builds [FacetBrowser Engine](https://github.com/xofactory/facetbrowser-engine) for Linux x86_64
 on GitHub's own runner. The engine repository is the `ungoogled-chromium` submodule.
 
 What differs from upstream:

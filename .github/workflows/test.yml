@@ -85,7 +85,7 @@ jobs:
 
       - name: Fingerprint probe
         run: |
-          curl -fsSL -o probe.mjs https://raw.githubusercontent.com/noneym/facetbrowser-engine/main/facet/fingerprint_probe.mjs
+          curl -fsSL -o probe.mjs https://raw.githubusercontent.com/xofactory/facetbrowser-engine/main/facet/fingerprint_probe.mjs
           set -- --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu
           node probe.mjs run --exe "$PWD/engine/chrome" --platform linux --seed 1000 --stress 50 --out seed1000-a.json -- "$@"
           node probe.mjs run --exe "$PWD/engine/chrome" --platform linux --seed 1000 --out seed1000-b.json -- "$@"
