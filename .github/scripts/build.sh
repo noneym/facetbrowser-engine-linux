@@ -72,7 +72,11 @@ else
                 exit "$rc"
             fi
             cp /tmp/facet_preflight_targets.txt "$_preflight_marker"
-            echo "Preflight: all patched files compile"
+            if grep -q '^gen/.*\^$' /tmp/facet_preflight_targets.txt; then
+                echo "Preflight: the patched files compile, except the generated files named above"
+            else
+                echo "Preflight: all patched files compile"
+            fi
         else
             echo "Preflight: skipped, could not list the inputs of chrome"
         fi
