@@ -7,10 +7,20 @@ on:
         description: Run id of the build whose tar.xz is tested
         type: string
         required: true
+      engine_ref:
+        description: Branch, tag or commit of the engine repository the probe script is taken from; empty for the pinned submodule
+        type: string
+        required: false
+        default: ''
   workflow_call:
     inputs:
       run_id:
         description: Run id of the build whose tar.xz is tested; empty for the calling run
+        type: string
+        required: false
+        default: ''
+      engine_ref:
+        description: Branch, tag or commit of the engine repository the probe script is taken from; empty for the pinned submodule
         type: string
         required: false
         default: ''
@@ -84,8 +94,13 @@ jobs:
         run: node .github/scripts/chromedriver_smoke.mjs "$PWD/engine/chrome" "$PWD/engine/chromedriver" | tee -a results.txt
 
       - name: Fingerprint probe
+        env:
+          ENGINE_REF: ${{ inputs.engine_ref }}
         run: |
-          curl -fsSL -o probe.mjs https://raw.githubusercontent.com/xofactory/facetbrowser-engine/main/facet/fingerprint_probe.mjs
+          # The probe of the engine revision that was built: the one given, or the pinned submodule
+          engine_ref="${ENGINE_REF:-$(git -c safe.directory="$PWD" rev-parse HEAD:ungoogled-chromium)}"
+          echo "probe script from engine revision $engine_ref" | tee -a results.txt
+          curl -fsSL -o probe.mjs "https://raw.githubusercontent.com/noneym/facetbrowser-engine/$engine_ref/facet/fingerprint_probe.mjs"
           set -- --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu
           node probe.mjs run --exe "$PWD/engine/chrome" --platform linux --seed 1000 --stress 50 --out seed1000-a.json -- "$@"
           node probe.mjs run --exe "$PWD/engine/chrome" --platform linux --seed 1000 --out seed1000-b.json -- "$@"

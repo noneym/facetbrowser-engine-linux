@@ -1,7 +1,7 @@
 # FacetBrowser Engine: Linux packaging
 
 This is a fork of [ungoogled-chromium-portablelinux](https://github.com/ungoogled-software/ungoogled-chromium-portablelinux)
-that builds [FacetBrowser Engine](https://github.com/xofactory/facetbrowser-engine) for Linux x86_64
+that builds [FacetBrowser Engine](https://github.com/noneym/facetbrowser-engine) for Linux x86_64
 on GitHub's own runner. The engine repository is the `ungoogled-chromium` submodule.
 
 What differs from upstream:
@@ -13,6 +13,9 @@ What differs from upstream:
   up in the first job.
 - Only the `tar.xz` is produced, not the AppImage. It contains `chrome` and `chromedriver`.
 - The `tar.xz` is tested in a Debian bookworm container (`Test a Linux build of FacetBrowser Engine` workflow).
+- Google's prebuilt Rust toolchain for x86_64 Linux, the one Chromium pins, is used together with
+  the Crubit tools and support libraries it contains. Upstream installs stable Rust with rustup and
+  builds Crubit itself.
 - No release is created by the workflow.
 
 The upstream README follows.

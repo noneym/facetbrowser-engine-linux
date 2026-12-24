@@ -230,3 +230,5 @@ jobs:
     if: ${{ !cancelled() && needs.package.result == 'success' }}
     needs: package
     uses: ./.github/workflows/test.yml
+    with:
+      engine_ref: ${{ inputs.engine_ref }}
